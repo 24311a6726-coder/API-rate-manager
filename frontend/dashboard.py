@@ -2,7 +2,7 @@
 import streamlit as st
 import requests
 import pandas as pd
-
+API_URL = "https://api-rate-manager-1.onrender.com"
 st.set_page_config(
     page_title="API Rate Manager",
     page_icon="🚦",
@@ -67,9 +67,9 @@ if st.button("Send Request"):
 
     try:
         response = requests.post(
-            "http://127.0.0.1:8000/request",
+            f"{API_URL}/request",
             json=payload,
-            timeout=5
+            timeout=30
         )
 
         if response.status_code == 200:
